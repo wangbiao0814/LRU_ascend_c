@@ -18,6 +18,8 @@ at::Tensor helloworld(const at::Tensor &x, const at::Tensor &y);
 at::Tensor build_lru_plan(const at::Tensor &lru, at::Tensor &hit,
                           const at::Tensor &hit_mask);
 
+at::Tensor sort_lru_frequency(const at::Tensor &lru_frequency);
+
 at::Tensor avg_pool3d(const at::Tensor &self, at::IntArrayRef kernel_size, at::IntArrayRef stride,
                       at::IntArrayRef padding, bool ceil_mode, bool count_include_pad,
                       c10::optional<int64_t> divisor_override);

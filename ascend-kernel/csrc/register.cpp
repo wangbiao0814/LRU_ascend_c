@@ -21,6 +21,7 @@ TORCH_LIBRARY_FRAGMENT(npu, m)
 {
     m.def("helloworld(Tensor x, Tensor y) -> Tensor");
     m.def("build_lru_plan(Tensor lru, Tensor(a!) hit, Tensor hit_mask) -> Tensor new_lru");
+    m.def("sort_lru_frequency(Tensor lru_frequency) -> Tensor");
     m.def("avg_pool3d(Tensor self, int[3] kernel_size, int[3] stride=[], int[3] padding=0, bool ceil_mode=False, bool count_include_pad=True, int? divisor_override=None) -> Tensor");
 
 #ifdef BUILD_CATLASS_MODULE
@@ -33,6 +34,7 @@ TORCH_LIBRARY_IMPL(npu, PrivateUse1, m)
 {
     m.impl("helloworld", TORCH_FN(ascend_kernel::helloworld));
     m.impl("build_lru_plan", TORCH_FN(ascend_kernel::build_lru_plan));
+    m.impl("sort_lru_frequency", TORCH_FN(ascend_kernel::sort_lru_frequency));
     m.impl("avg_pool3d", TORCH_FN(ascend_kernel::avg_pool3d));
 
 #ifdef BUILD_CATLASS_MODULE

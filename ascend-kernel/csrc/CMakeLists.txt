@@ -7,6 +7,7 @@ FILE(GLOB OP_SRCS
     ${PROJECT_OP_SRC_BASE}/aclnn/avg_pool3d.cpp
     ${PROJECT_OP_SRC_BASE}/ops/helloworld/op_host/helloworld.cpp
     ${PROJECT_OP_SRC_BASE}/ops/build_lru_plan/op_host/build_lru_plan.cpp
+    ${PROJECT_OP_SRC_BASE}/ops/sort_lru_frequency/op_host/sort_lru_frequency.cpp
     )
 if(BUILD_CATLASS_MODULE)
     list(APPEND OP_SRCS
@@ -21,6 +22,7 @@ set(OP_PLUGIN_NAME ascend_kernel)
 ascendc_library(no_workspace_kernel STATIC
     ${PROJECT_OP_SRC_BASE}/ops/helloworld/op_kernel/kernel_helloworld.cpp
     ${PROJECT_OP_SRC_BASE}/ops/build_lru_plan/op_kernel/build_lru_plan.cpp
+    ${PROJECT_OP_SRC_BASE}/ops/sort_lru_frequency/op_kernel/sort_lru_frequency.cpp
 )
 
 # # kernel side files with workspace
